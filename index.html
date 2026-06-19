@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxury Beauty Salon</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+<body>
+
+<header>
+    <div class="logo">LUXURY BEAUTY</div>
+
+    <nav>
+        <ul>
+            <li><a href="#home">Trang Chủ</a></li>
+            <li><a href="#about">Giới Thiệu</a></li>
+            <li><a href="#services">Dịch Vụ</a></li>
+            <li><a href="#gallery">Thư Viện</a></li>
+            <li><a href="#price">Bảng Giá</a></li>
+            <li><a href="#contact">Liên Hệ</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="overlay"></div>
+
+    <div class="hero-content">
+        <h1>Luxury Beauty Salon</h1>
+        <p>Tôn Vinh Vẻ Đẹp - Khẳng Định Đẳng Cấp</p>
+        <a href="#services" class="btn">Khám Phá Ngay</a>
+    </div>
+</section>
+
+<section class="section reveal" id="about">
+
+    <h2>Giới Thiệu</h2>
+
+    <div class="about-container">
+
+        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=80">
+
+        <div>
+            <h3>Salon Làm Đẹp Chuyên Nghiệp</h3>
+
+            <p>
+                Luxury Beauty là địa chỉ làm đẹp uy tín với đội ngũ
+                chuyên viên giàu kinh nghiệm, công nghệ hiện đại
+                và dịch vụ đẳng cấp.
+            </p>
+
+            <p>
+                Chúng tôi luôn mang đến trải nghiệm thư giãn
+                và kết quả hoàn hảo cho khách hàng.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="section reveal" id="services">
+
+    <h2>Dịch Vụ Nổi Bật</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <i class="fa-solid fa-scissors"></i>
+            <h3>Cắt Tóc</h3>
+            <p>Tạo kiểu hiện đại theo xu hướng.</p>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-palette"></i>
+            <h3>Nhuộm Tóc</h3>
+            <p>Màu nhuộm cao cấp bền đẹp.</p>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-hand-sparkles"></i>
+            <h3>Nail Art</h3>
+            <p>Thiết kế theo yêu cầu.</p>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-spa"></i>
+            <h3>Spa</h3>
+            <p>Massage thư giãn chuyên sâu.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section reveal" id="gallery">
+
+    <h2>Thư Viện Ảnh</h2>
+
+    <div class="gallery">
+
+        <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=80">
+
+        <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80">
+
+        <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=80">
+
+        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80">
+
+    </div>
+
+</section>
+
+<section class="section reveal" id="price">
+
+    <h2>Bảng Giá</h2>
+
+    <table>
+
+        <tr>
+            <th>Dịch Vụ</th>
+            <th>Giá</th>
+        </tr>
+
+        <tr>
+            <td>Cắt Tóc</td>
+            <td>150.000đ</td>
+        </tr>
+
+        <tr>
+            <td>Nhuộm Tóc</td>
+            <td>500.000đ</td>
+        </tr>
+
+        <tr>
+            <td>Nail</td>
+            <td>250.000đ</td>
+        </tr>
+
+        <tr>
+            <td>Spa</td>
+            <td>300.000đ</td>
+        </tr>
+
+    </table>
+
+</section>
+
+</section>
+<!DOCTYPE html>
+<html>
+<head>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<input id="hoten" placeholder="Họ và tên"><br><br>
+<input id="sdt" placeholder="Số điện thoại"><br><br>
+<textarea id="noidung" placeholder="Nội dung"></textarea><br><br>
+
+<button onclick="xuatExcel()">Xuất Excel</button>
+
+<script>
+function xuatExcel() {
+    const data = [{
+        "Họ và tên": document.getElementById("hoten").value,
+        "Số điện thoại": document.getElementById("sdt").value,
+        "Nội dung": document.getElementById("noidung").value
+    }];
+
+    const wb = XLSX.utils.book_new();
+    const ws = XLSX.utils.json_to_sheet(data);
+    XLSX.utils.book_append_sheet(wb, ws, "LienHe");
+    XLSX.writeFile(wb, "LienHe.xlsx");
+}
+</script>
+
+</body>
+</html>
+<footer>
+    <h3>Luxury Beauty Salon</h3>
+    <p>📍 TP Hồ Chí Minh</p>
+    <p>☎ 0123 456 789</p>
+    <p>✉ salon@gmail.com</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
